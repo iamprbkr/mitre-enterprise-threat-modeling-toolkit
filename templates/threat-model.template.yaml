@@ -1,0 +1,76 @@
+# =============================================================================
+# THREAT MODEL TEMPLATE
+# =============================================================================
+# Purpose: Record identified threat scenarios for a system, mapped to MITRE
+#          ATT&CK tactics and techniques.
+# Instructions: Each scenario is a separate entry under threat_scenarios.
+#   - Required fields: id, description, mapped_tactic, impact
+#   - All other fields should be filled in during review.
+#   - likelihood and impact use a 1-5 scale.
+# =============================================================================
+
+metadata:
+  model_version: "1.0"
+  created_date: "<YYYY-MM-DD>"
+  last_reviewed_date: "<YYYY-MM-DD>"
+  author: "<Name or Role>"
+
+system_profile_ref: "<system_profile_filename>"   # Reference to the profile YAML this model is based on
+
+threat_scenarios:
+
+  - id: "TM-001"
+    description: >
+      <Describe the threat scenario in plain language. What does the attacker do? How does it succeed?>
+    attacker_type: "<Attacker Type>"               # Options: external, insider_malicious,
+                                                   #          insider_accidental, third_party,
+                                                   #          supply_chain, nation_state
+    attack_surface: "<Attack Surface>"             # e.g., "Web application", "API endpoint",
+                                                   #       "Email gateway", "Physical access"
+    preconditions:
+      - "<Condition that must be true for this attack to succeed>"
+    mapped_tactic:
+      id: "TAxxxx"
+      name: "<Tactic Name>"                        # e.g., "Initial Access"
+    mapped_techniques:
+      - id: "Txxxx"
+        name: "<Technique Name>"                   # e.g., "Phishing"
+        sub_technique: "<Sub-technique>"            # optional: e.g., "Spearphishing Attachment"
+    impact:
+      confidentiality: "<Rating>"                  # None, Low, Medium, High, Critical
+      integrity: "<Rating>"
+      availability: "<Rating>"
+      business_impact: "<Description of business damage>"
+    likelihood: <1-5>                              # 1=Very Low, 5=Very High (overall)
+    existing_controls:
+      - "<Control already in place>"
+    proposed_controls:
+      - "<Recommended additional control>"
+      - "<Recommended additional control>"
+    notes: >
+      <Any additional context, references, or assumptions>
+
+  - id: "TM-002"
+    description: >
+      <Another threat scenario>
+    attacker_type: "<Attacker Type>"
+    attack_surface: "<Attack Surface>"
+    preconditions:
+      - "<Condition>"
+    mapped_tactic:
+      id: "TAxxxx"
+      name: "<Tactic Name>"
+    mapped_techniques:
+      - id: "Txxxx"
+        name: "<Technique Name>"
+    impact:
+      confidentiality: "<Rating>"
+      integrity: "<Rating>"
+      availability: "<Rating>"
+      business_impact: "<Description>"
+    likelihood: <1-5>
+    existing_controls:
+      - "<Control>"
+    proposed_controls:
+      - "<Control>"
+    notes: ""

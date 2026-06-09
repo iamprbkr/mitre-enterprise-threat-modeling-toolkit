@@ -1,0 +1,4 @@
+# Core tooling uses only Python standard library (argparse, yaml via json fallback).
+# No additional dependencies required for CLI operation.
+# If you wish to use native YAML support, install:
+# PyYAML>=6.0

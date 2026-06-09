@@ -1,0 +1,80 @@
+# =============================================================================
+# SYSTEM PROFILE — SaaS HRMS Platform (Example)
+# =============================================================================
+# A fictitious cloud-based Human Resource Management System used by a mid-size
+# company (~5,000 employees). Handles PII, payroll data, and performance records.
+# =============================================================================
+
+system_name: "SaaS HRMS Platform"
+description: >
+  Cloud-based HR management system supporting employee onboarding, payroll,
+  performance reviews, benefits administration, and compliance reporting.
+  Accessed by employees, HR managers, and external background-check vendors
+  via a public web application and REST API.
+
+business_criticality: "High"
+business_owner: "Chief Human Resources Officer"
+
+data_classes:
+  - "PII"             # Employee names, addresses, phone numbers, national IDs
+  - "Financial"       # Salary, bank account details, tax withholding data
+  - "Business Confidential"  # Org charts, compensation plans, performance reviews
+
+users:
+  - role: "Employee"
+    type: "internal"
+    authentication: "SSO with MFA"
+  - role: "HR Manager"
+    type: "privileged"
+    authentication: "SSO with MFA"
+  - role: "System Administrator"
+    type: "privileged"
+    authentication: "SSO with MFA + privileged access workstation"
+  - role: "Background Check Vendor"
+    type: "third_party"
+    authentication: "OAuth 2.0 with client credentials"
+  - role: "Anonymous (pre-login)"
+    type: "anonymous"
+    authentication: "None"
+
+entry_points:
+  - "Public web application (HTTPS)"
+  - "REST API (authenticated, OAuth 2.0)"
+  - "Email gateway (inbound notifications)"
+  - "File upload (bulk employee data via SFTP)"
+
+integrations:
+  - name: "Corporate Identity Provider"
+    direction: "bidirectional"
+    protocol: "HTTPS/SAML"
+    data_exchanged: "User identity and group membership"
+  - name: "Payroll Processing System"
+    direction: "outbound"
+    protocol: "SFTP"
+    data_exchanged: "Payroll data files"
+  - name: "Background Check Service"
+    direction: "bidirectional"
+    protocol: "HTTPS/REST"
+    data_exchanged: "Candidate details and verification results"
+  - name: "Corporate Data Lake"
+    direction: "outbound"
+    protocol: "Kafka/API"
+    data_exchanged: "HR analytics events"
+
+deployment_model: "cloud_saas"
+
+regulatory_context:
+  - "personal_data"        # GDPR / CCPA-like
+  - "financial"            # SOX-relevant payroll data
+  - "cross_border"         # Data residency considerations
+
+existing_controls:
+  - control: "Web Application Firewall"
+    category: "preventative"
+    description: "WAF in front of web application and API endpoints"
+  - control: "Annual Penetration Testing"
+    category: "detective"
+    description: "Third-party pen test covering OWASP Top 10"
+  - control: "SIEM Integration"
+    category: "detective"
+    description: "Centralised logging and alerting"

@@ -1,0 +1,69 @@
+# =============================================================================
+# SYSTEM PROFILE TEMPLATE
+# =============================================================================
+# Purpose: Describe a system's essential attributes for threat modeling.
+# Instructions: Copy this file, rename it, and fill in your system's details.
+#   - Fields marked with <...> are required.
+#   - Fields marked with # optional can be left empty or removed.
+#   - Use lists (YAML arrays) for multi-value fields like data_classes, users.
+# =============================================================================
+
+system_name: "<System Name>"               # e.g., "SaaS HRMS Platform"
+description: >                             # Brief description of the system
+  <Describe the system's purpose, architecture, and key functions.>
+
+# ---- Business Context -------------------------------------------------------
+business_criticality: "<Criticality>"      # Options: Low, Medium, High, Critical
+business_owner: "<Owner Name or Role>"     # e.g., "Head of HR"
+
+# ---- Data -------------------------------------------------------------------
+data_classes:                              # Types of data handled
+  - "<Data Class>"                         # e.g., PII, PCI, PHI, Financial,
+  - "<Data Class>"                         #       Business Confidential, Public
+# data_volume_estimate: "<Volume>"         # optional: e.g., "10M records"
+
+# ---- Users ------------------------------------------------------------------
+users:
+  - role: "<Role Name>"                    # e.g., "Employee", "HR Admin"
+    type: "<Type>"                         # internal, external, privileged, third_party, anonymous
+    authentication: "<Method>"             # e.g., "SSO with MFA", "Password only", "OAuth"
+    # count: <Number>                      # optional: approximate user count
+  - role: "<Role Name>"
+    type: "<Type>"
+    authentication: "<Method>"
+
+# ---- Entry Points -----------------------------------------------------------
+entry_points:                              # How data enters the system
+  - "<Entry Point>"                        # e.g., "Public web application",
+  - "<Entry Point>"                        #       "REST API (authenticated)",
+  # - "<Entry Point>"                      #       "File upload", "Email gateway"
+
+# ---- Integrations -----------------------------------------------------------
+integrations:                              # External systems this connects to
+  - name: "<Integration Name>"             # e.g., "Identity Provider"
+    direction: "<Direction>"               # inbound, outbound, bidirectional
+    protocol: "<Protocol>"                 # e.g., "HTTPS/REST", "SFTP", "JDBC"
+    data_exchanged: "<Description>"        # e.g., "User attributes and roles"
+  - name: "<Integration Name>"
+    direction: "<Direction>"
+    protocol: "<Protocol>"
+    data_exchanged: "<Description>"
+
+# ---- Deployment -------------------------------------------------------------
+deployment_model: "<Model>"                # Options: on_premises, cloud_iaas,
+                                           #          cloud_paas, cloud_saas, hybrid, edge
+# infrastructure_details:                  # optional
+#   region: "<Region>"
+#   hosting_provider: "<Provider>"
+#   network_segmentation: "<Description>"
+
+# ---- Regulatory Context -----------------------------------------------------
+regulatory_context:                        # Applicable regimes (conceptual labels)
+  - "<Regime>"                             # e.g., financial, health, personal_data,
+  - "<Regime>"                             #       critical_infrastructure, public_sector
+
+# ---- Existing Controls (optional) -------------------------------------------
+# existing_controls:
+#   - control: "<Control Name>"
+#     category: "<Category>"               # preventative, detective, corrective
+#     description: "<Brief description>"

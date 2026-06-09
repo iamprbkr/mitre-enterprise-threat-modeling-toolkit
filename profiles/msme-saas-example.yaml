@@ -1,0 +1,78 @@
+# =============================================================================
+# SYSTEM PROFILE — MSME SaaS Stack (Example)
+# =============================================================================
+# A fictitious small business SaaS stack: accounting, CRM, email, and cloud
+# storage. Represents a typical micro/small enterprise with lean IT resources.
+# =============================================================================
+
+system_name: "MSME Business Suite"
+description: >
+  Integrated SaaS tools used by a ~50-person company for accounting (invoicing,
+  expense tracking), CRM (lead management, pipeline), email/calendar, and cloud
+  document storage. Most services are external SaaS, with some internal
+  configuration and API integrations.
+
+business_criticality: "Medium"
+business_owner: "Chief Operating Officer"
+
+data_classes:
+  - "PII"                   # Customer names, emails, phone numbers
+  - "Financial"             # Invoices, payment records, tax data
+  - "Business Confidential" # Sales pipeline, pricing, strategy docs, contracts
+
+users:
+  - role: "Employee"
+    type: "internal"
+    authentication: "SSO (Google Workspace)"
+  - role: "Administrator"
+    type: "privileged"
+    authentication: "SSO with MFA"
+  - role: "Customer"
+    type: "external"
+    authentication: "Password (portal)"
+
+entry_points:
+  - "Email (cloud email provider)"
+  - "CRM web application (vendor-hosted)"
+  - "Accounting portal (vendor-hosted)"
+  - "Cloud storage sync client"
+  - "Vendor API integrations"
+
+integrations:
+  - name: "Cloud Email Provider"
+    direction: "bidirectional"
+    protocol: "HTTPS/IMAP"
+    data_exchanged: "Email, calendar events, contacts"
+  - name: "CRM Platform"
+    direction: "bidirectional"
+    protocol: "HTTPS/REST"
+    data_exchanged: "Lead data, contact records, sales pipeline"
+  - name: "Accounting Platform"
+    direction: "bidirectional"
+    protocol: "HTTPS/REST"
+    data_exchanged: "Invoices, payments, expense data"
+  - name: "Cloud Storage"
+    direction: "bidirectional"
+    protocol: "HTTPS/API"
+    data_exchanged: "Documents, spreadsheets, presentations"
+  - name: "Payment Gateway"
+    direction: "outbound"
+    protocol: "HTTPS/REST"
+    data_exchanged: "Payment requests, transaction confirmations"
+
+deployment_model: "cloud_saas"    # Mostly external SaaS, some internal config
+
+regulatory_context:
+  - "personal_data"         # Customer PII (GDPR applicable)
+  - "financial"             # Payment data, invoices
+
+existing_controls:
+  - control: "Vendor SSO"
+    category: "preventative"
+    description: "Centralised identity across SaaS tools"
+  - control: "Endpoint Protection"
+    category: "preventative"
+    description: "AV/EDR on employee workstations"
+  - control: "Backup Policy"
+    category: "corrective"
+    description: "Daily backups of critical data to secondary cloud storage"
