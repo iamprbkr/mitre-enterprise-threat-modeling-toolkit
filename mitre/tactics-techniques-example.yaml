@@ -1,0 +1,177 @@
+# =============================================================================
+# MITRE ATT&CK — Tactics and Techniques (Example Subset)
+# =============================================================================
+# Purpose: A curated reference of commonly applicable ATT&CK tactics and
+#          techniques for enterprise threat modeling. This is NOT the full
+#          ATT&CK matrix — it is a starting subset for typical SaaS/cloud/BFSI
+#          scenarios.
+#
+# Reference: https://attack.mitre.org/
+# Version: ATT&CK v14 (enterprise)
+# =============================================================================
+
+tactics:
+
+  - id: "TA0001"
+    name: "Initial Access"
+    description: >
+      The adversary is trying to get into your network or system.
+      Common techniques include phishing, exploiting public-facing applications,
+      and using valid accounts.
+    techniques:
+      - id: "T1566"
+        name: "Phishing"
+        description: "Adversary sends fraudulent messages to trick users into revealing credentials or executing payloads."
+        example_scenario: "Attacker sends spearphishing email to HR admin, impersonating the identity provider, to steal admin credentials."
+      - id: "T1190"
+        name: "Exploit Public-Facing Application"
+        description: "Adversary exploits a vulnerability in an internet-facing application."
+        example_scenario: "Attacker exploits an unpatched API endpoint in the HRMS to achieve remote code execution."
+      - id: "T1078"
+        name: "Valid Accounts"
+        description: "Adversary uses legitimate credentials to access a system."
+        example_scenario: "Attacker uses stolen third-party vendor credentials to authenticate to the HRMS API."
+
+  - id: "TA0002"
+    name: "Execution"
+    description: >
+      The adversary is trying to run malicious code on a system.
+    techniques:
+      - id: "T1059"
+        name: "Command and Scripting Interpreter"
+        description: "Adversary abuses scripting interpreters to execute commands."
+        example_scenario: "Attacker uses a compromised admin account to run PowerShell commands on a cloud-hosted HRMS server."
+      - id: "T1204"
+        name: "User Execution"
+        description: "Adversary relies on a user to execute a malicious payload."
+        example_scenario: "Employee downloads and opens a malicious file attached to a phishing email."
+
+  - id: "TA0003"
+    name: "Persistence"
+    description: >
+      The adversary is trying to maintain their foothold in your system.
+    techniques:
+      - id: "T1098"
+        name: "Account Manipulation"
+        description: "Adversary modifies accounts to maintain access."
+        example_scenario: "Attacker creates a new admin account in the HRMS after gaining initial access."
+      - id: "T1136"
+        name: "Create Account"
+        description: "Adversary creates a new account to maintain access."
+        example_scenario: "Attacker provisions a service account with elevated privileges in the cloud environment."
+
+  - id: "TA0004"
+    name: "Privilege Escalation"
+    description: >
+      The adversary is trying to gain higher-level permissions.
+    techniques:
+      - id: "T1068"
+        name: "Exploitation for Privilege Escalation"
+        description: "Adversary exploits a vulnerability to gain higher privileges."
+        example_scenario: "Attacker exploits a misconfigured RBAC policy in the HRMS to escalate from employee to admin."
+      - id: "T1078"
+        name: "Valid Accounts"
+        description: "Adversary uses accounts with elevated privileges."
+        example_scenario: "Attacker uses a compromised admin account to access restricted payroll data."
+
+  - id: "TA0005"
+    name: "Defense Evasion"
+    description: >
+      The adversary is trying to avoid being detected.
+    techniques:
+      - id: "T1562"
+        name: "Impair Defenses"
+        description: "Adversary disables or impairs security tools."
+        example_scenario: "Attacker disables logging on the HRMS application server to cover tracks."
+      - id: "T1070"
+        name: "Indicator Removal"
+        description: "Adversary deletes or modifies artifacts to hide activity."
+        example_scenario: "Attacker clears audit logs after exfiltrating payroll data."
+
+  - id: "TA0006"
+    name: "Credential Access"
+    description: >
+      The adversary is trying to steal account names and passwords.
+    techniques:
+      - id: "T1110"
+        name: "Brute Force"
+        description: "Adversary attempts to guess or crack credentials."
+        example_scenario: "Attacker launches a credential stuffing attack against the HRMS login portal using breached passwords."
+      - id: "T1552"
+        name: "Unsecured Credentials"
+        description: "Adversary searches for credentials in files, configs, or memory."
+        example_scenario: "Attacker finds API keys in a publicly exposed code repository used by the HRMS integration."
+
+  - id: "TA0007"
+    name: "Discovery"
+    description: >
+      The adversary is trying to understand your environment.
+    techniques:
+      - id: "T1087"
+        name: "Account Discovery"
+        description: "Adversary enumerates accounts and their permissions."
+        example_scenario: "Attacker queries the HRMS API to list all admin accounts and their roles."
+      - id: "T1046"
+        name: "Network Service Scanning"
+        description: "Adversary scans for services running on remote hosts."
+        example_scenario: "Attacker scans the HRMS subnet for additional services and exposed ports."
+
+  - id: "TA0008"
+    name: "Lateral Movement"
+    description: >
+      The adversary is trying to move through your environment.
+    techniques:
+      - id: "T1021"
+        name: "Remote Services"
+        description: "Adversary uses valid accounts to access remote services."
+        example_scenario: "Attacker uses compromised credentials to move from the HRMS to the connected payroll system."
+      - id: "T1550"
+        name: "Use Alternate Authentication Material"
+        description: "Adversary uses stolen authentication tokens or session cookies."
+        example_scenario: "Attacker replays a captured OAuth token to access the API as an HR admin."
+
+  - id: "TA0009"
+    name: "Collection"
+    description: >
+      The adversary is trying to gather data of interest.
+    techniques:
+      - id: "T1114"
+        name: "Email Collection"
+        description: "Adversary collects email data from a compromised mailbox."
+        example_scenario: "Attacker accesses the HR manager's mailbox to collect performance review emails."
+      - id: "T1005"
+        name: "Data from Local System"
+        description: "Adversary collects data from a compromised system."
+        example_scenario: "Attacker downloads the payroll database from the HRMS application server."
+
+  - id: "TA0010"
+    name: "Exfiltration"
+    description: >
+      The adversary is trying to steal data from your environment.
+    techniques:
+      - id: "T1048"
+        name: "Exfiltration Over Alternative Protocol"
+        description: "Adversary exfiltrates data using a protocol different from the primary channel."
+        example_scenario: "Attacker exfiltrates employee PII via DNS tunnelling from the compromised HRMS server."
+      - id: "T1567"
+        name: "Exfiltration Over Web Service"
+        description: "Adversary exfiltrates data to a cloud storage service."
+        example_scenario: "Attacker uploads the payroll database to a personal cloud storage account."
+
+  - id: "TA0040"
+    name: "Impact"
+    description: >
+      The adversary is trying to manipulate, interrupt, or destroy your systems and data.
+    techniques:
+      - id: "T1485"
+        name: "Data Destruction"
+        description: "Adversary destroys data on a target system."
+        example_scenario: "Attacker deletes the HRMS database and backups after ransomware fails to encrypt."
+      - id: "T1490"
+        name: "Inhibit System Recovery"
+        description: "Adversary deletes or encrypts backup data."
+        example_scenario: "Attacker deletes cloud snapshots and backups of the HRMS to prevent recovery."
+      - id: "T1486"
+        name: "Data Encrypted for Impact"
+        description: "Adversary encrypts data to disrupt operations (ransomware)."
+        example_scenario: "Ransomware encrypts the HRMS production database, halting payroll processing."

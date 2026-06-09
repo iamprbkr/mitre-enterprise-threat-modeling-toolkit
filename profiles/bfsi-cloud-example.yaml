@@ -1,0 +1,82 @@
+# =============================================================================
+# SYSTEM PROFILE — BFSI Cloud Workload (Example)
+# =============================================================================
+# A fictitious digital payments processing component deployed on cloud IaaS.
+# Handles transaction data, cardholder information, and settlement records.
+# =============================================================================
+
+system_name: "Digital Payments Processing Engine"
+description: >
+  Cloud-hosted transaction processing system for a digital payments platform.
+  Handles authorisation, clearing, settlement, and reconciliation of card and
+  UPI transactions. Interfaces with card networks, banking partners, and
+  merchant portals.
+
+business_criticality: "Critical"
+business_owner: "Chief Payments Officer"
+
+data_classes:
+  - "PCI"               # Cardholder data, PAN, expiry, CVV (tokenised at rest)
+  - "Financial"         # Transaction amounts, settlement records, fee calculations
+  - "PII"               # Customer name, contact details, KYC documents
+  - "Business Confidential"  # Merchant contracts, pricing models, fraud rules
+
+users:
+  - role: "Customer (end user)"
+    type: "external"
+    authentication: "Password + OTP (mobile app)"
+  - role: "Merchant Admin"
+    type: "external"
+    authentication: "SSO with MFA"
+  - role: "Platform Operator"
+    type: "privileged"
+    authentication: "SSO with MFA + hardware token"
+  - role: "Compliance Auditor"
+    type: "internal"
+    authentication: "SSO with MFA (read-only access)"
+  - role: "Bank API (partner)"
+    type: "third_party"
+    authentication: "Mutual TLS + API key"
+
+entry_points:
+  - "Mobile application API gateway (HTTPS)"
+  - "Merchant web portal (HTTPS)"
+  - "Bank partner API (mutual TLS)"
+  - "Admin console (VPN + bastion host)"
+  - "File upload (batch settlement files, SFTP)"
+
+integrations:
+  - name: "Card Network Gateway"
+    direction: "bidirectional"
+    protocol: "HTTPS/REST with mTLS"
+    data_exchanged: "Transaction authorisation and settlement messages"
+  - name: "Banking Partner APIs"
+    direction: "bidirectional"
+    protocol: "HTTPS/REST with mTLS + API key"
+    data_exchanged: "UPI transactions, balance checks, settlement confirmations"
+  - name: "KYC Verification Service"
+    direction: "outbound"
+    protocol: "HTTPS/REST"
+    data_exchanged: "Customer identity documents, verification status"
+  - name: "Fraud Detection Engine"
+    direction: "bidirectional"
+    protocol: "Kafka/API"
+    data_exchanged: "Transaction events, fraud scoring results"
+
+deployment_model: "cloud_iaas"
+
+regulatory_context:
+  - "financial"                # Banking regulation, payment system rules
+  - "personal_data"            # Customer PII
+  - "critical_infrastructure"  # Financial sector designation
+
+existing_controls:
+  - control: "Network Segmentation"
+    category: "preventative"
+    description: "PCI DSS-compliant network zones with strict ACLs"
+  - control: "HSM for Key Management"
+    category: "preventative"
+    description: "Hardware Security Module for cryptographic operations"
+  - control: "Real-time Fraud Monitoring"
+    category: "detective"
+    description: "Machine learning-based fraud detection on transaction stream"

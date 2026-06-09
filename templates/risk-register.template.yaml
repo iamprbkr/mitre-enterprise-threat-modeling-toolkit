@@ -1,0 +1,47 @@
+# =============================================================================
+# RISK REGISTER TEMPLATE
+# =============================================================================
+# Purpose: Prioritised list of risks derived from a threat model.
+# Instructions:
+#   - risk_rating is calculated as likelihood x impact (or assigned manually).
+#   - Common ratings: Low (1-6), Medium (7-12), High (13-20), Critical (21-25)
+#   - status: open, in_progress, accepted, mitigated, transferred
+# =============================================================================
+
+metadata:
+  register_version: "1.0"
+  generated_from: "<threat_model_filename>"
+  generated_date: "<YYYY-MM-DD>"
+  owner: "<Risk Owner or Role>"
+
+risks:
+
+  - risk_id: "RISK-001"
+    scenario_ref: "TM-001"                        # References the threat scenario ID
+    scenario_summary: >
+      <One-line summary of the threat scenario>
+    likelihood: <1-5>                              # 1=Very Low, 5=Very High
+    impact: <1-5>                                  # 1=Very Low, 5=Very High
+    risk_rating: "<Rating>"                        # Low, Medium, High, Critical
+    risk_score: <1-25>                             # likelihood x impact
+    owner: "<Assignee>"
+    target_date: "<YYYY-MM-DD>"
+    status: "<Status>"                             # open, in_progress, accepted, mitigated, transferred
+    proposed_controls:
+      - "<Control>"
+    notes: ""
+
+  - risk_id: "RISK-002"
+    scenario_ref: "TM-002"
+    scenario_summary: >
+      <One-line summary>
+    likelihood: <1-5>
+    impact: <1-5>
+    risk_rating: "<Rating>"
+    risk_score: <1-25>
+    owner: "<Assignee>"
+    target_date: "<YYYY-MM-DD>"
+    status: "<Status>"
+    proposed_controls:
+      - "<Control>"
+    notes: ""
